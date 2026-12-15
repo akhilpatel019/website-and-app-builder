@@ -3,6 +3,8 @@ import { Pause, Play } from "lucide-react";
 import { Suspense, lazy, useState, useSyncExternalStore } from "react";
 
 import logo from "@/assets/sand-cast-logo.png.asset.json";
+import { CompanyName } from "@/components/CompanyName";
+import { ContactDetails } from "@/components/ContactDetails";
 import { SocialLinks } from "@/components/SocialLinks";
 
 const TITLE = "Sand-Cast Industries | New website coming soon";
@@ -44,6 +46,7 @@ function Index() {
   );
   const [choice, setChoice] = useState<boolean | null>(null);
   const playing = choice ?? !prefersReducedMotion;
+  const [strikes, setStrikes] = useState(0);
 
   return (
     <main className="relative min-h-svh overflow-hidden bg-background text-foreground">
@@ -53,7 +56,7 @@ function Index() {
       >
         <ClientOnly fallback={null}>
           <Suspense fallback={null}>
-            <LightningScene playing={playing} />
+            <LightningScene playing={playing} onStrike={() => setStrikes((n) => n + 1)} />
           </Suspense>
         </ClientOnly>
       </div>
@@ -83,20 +86,22 @@ function Index() {
             <span className="h-px w-10 bg-copper" aria-hidden />
             New website
           </p>
-          <h1 className="mt-5 font-display text-6xl leading-[0.95] font-medium tracking-tight text-balance sm:text-7xl lg:text-8xl">
+          <CompanyName strikes={strikes} />
+          <p className="mt-4 font-display text-4xl leading-none font-medium sm:text-5xl">
             Coming <em className="text-primary">Soon</em>
-          </h1>
-          <p className="mt-6 font-display text-2xl leading-snug text-foreground/90 md:text-3xl">
+          </p>
+          <p className="mt-4 font-display text-xl leading-snug text-foreground/90 md:text-2xl">
             Power, safely brought to earth.
           </p>
-          <p className="mt-5 max-w-md text-[15px] leading-relaxed text-muted-foreground md:text-base">
+          <p className="mt-4 max-w-md text-[15px] leading-relaxed text-muted-foreground md:text-base">
             Sand-Cast Industries is an ISO 9001:2015 certified manufacturer and exporter of
             earthing, lightning protection and grounding products. We are building a new website to
             make it easier to explore our range and reach our team.
           </p>
         </section>
 
-        <footer className="grid grid-cols-[minmax(0,1fr)_auto] items-end gap-4">
+        <footer className="grid grid-cols-[minmax(0,1fr)_auto] items-end gap-x-4 gap-y-6 border-t border-border pt-6">
+          <ContactDetails />
           <div className="min-w-0">
             <p className="mb-3 text-xs tracking-[0.24em] text-muted-foreground uppercase">
               Follow us

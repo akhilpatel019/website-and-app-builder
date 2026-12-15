@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 
 import { makeSceneAssets } from "./assets";
-import { CALM_STATE, COLORS, ROD_TIP_Y, strikeState } from "./scene-data";
+import { CALM_STATE, COLORS, CYCLE, ROD_TIP_Y, strikeState } from "./scene-data";
 
 const FOV = 40;
 const CAMERA_HEIGHT = 3;
@@ -22,7 +22,7 @@ const CLOUDS: { position: [number, number, number]; scale: [number, number, numb
   { position: [-2, 8.5, -16], scale: [30, 6, 1] },
 ];
 
-export function World({ playing }: { playing: boolean }) {
+export function World({ playing, onStrike }: { playing: boolean; onStrike?: () => void }) {
   const rig = useRef<THREE.Group>(null);
   const flashLight = useRef<THREE.PointLight>(null);
   const sleeve = useRef<THREE.Mesh>(null);
@@ -31,6 +31,7 @@ export function World({ playing }: { playing: boolean }) {
   const spark = useRef<THREE.Sprite>(null);
   const sparkMaterial = useRef<THREE.SpriteMaterial>(null);
   const time = useRef(0);
+  const lastStrikeCycle = useRef(-1);
   const pointer = useRef({ x: 0, y: 0 });
 
   const assets = useMemo(() => makeSceneAssets(), []);
@@ -59,6 +60,13 @@ export function World({ playing }: { playing: boolean }) {
     if (frozenAt.current !== null) time.current = frozenAt.current;
     else if (playing) time.current += dt;
     const strike = playing ? strikeState(time.current) : CALM_STATE;
+
+    // Tell the page once per strike, so the company name can flash with the bolt.
+    const cycle = Math.floor(time.current / CYCLE);
+    if (playing && strike.bolt > 0 && cycle !== lastStrikeCycle.current) {
+      lastStrikeCycle.current = cycle;
+      onStrike?.();
+    }
 
     // Framing: the rod stands to the right on wide screens and in the middle on narrow ones.
     const aspect = state.size.width / state.size.height;

@@ -1,11 +1,11 @@
-import { Facebook, Instagram, Linkedin, Youtube } from "lucide-react";
+import { Linkedin } from "lucide-react";
 
-// Placeholder addresses: replace each href with the real Sand-Cast Industries profile.
 const SOCIALS = [
-  { name: "LinkedIn", href: "https://www.linkedin.com/", icon: Linkedin },
-  { name: "Instagram", href: "https://www.instagram.com/", icon: Instagram },
-  { name: "Facebook", href: "https://www.facebook.com/", icon: Facebook },
-  { name: "YouTube", href: "https://www.youtube.com/", icon: Youtube },
+  {
+    name: "LinkedIn",
+    href: "https://www.linkedin.com/company/sand-cast-industries",
+    icon: Linkedin,
+  },
 ];
 
 export function SocialLinks() {

@@ -161,3 +161,58 @@
     font-family: var(--font-sans);
   }
 }
+
+/* Company name: fades in once, then flashes each time the bolt hits the rod. */
+@keyframes name-reveal {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(0.25em);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+}
+
+@keyframes name-strike {
+  0%,
+  6% {
+    color: oklch(1 0 0);
+    text-shadow:
+      0 0 6px oklch(1 0 0 / 90%),
+      0 0 26px var(--primary),
+      0 0 72px var(--primary);
+  }
+  10% {
+    color: var(--foreground);
+    text-shadow:
+      0 0 2px oklch(1 0 0 / 30%),
+      0 0 10px oklch(0.71 0.15 232 / 40%),
+      0 0 30px oklch(0.71 0.15 232 / 20%);
+  }
+  19% {
+    color: oklch(1 0 0);
+    text-shadow:
+      0 0 6px oklch(1 0 0 / 85%),
+      0 0 24px var(--primary),
+      0 0 64px var(--primary);
+  }
+  100% {
+    text-shadow:
+      0 0 0 oklch(1 0 0 / 0%),
+      0 0 0 oklch(0.71 0.15 232 / 0%),
+      0 0 0 oklch(0.71 0.15 232 / 0%);
+  }
+}
+
+@utility name-reveal {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: name-reveal 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+}
+
+@utility name-strike {
+  animation: name-strike 1.7s ease-out both;
+}
