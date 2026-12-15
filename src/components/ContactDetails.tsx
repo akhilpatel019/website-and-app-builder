@@ -6,7 +6,7 @@ const LINK =
 
 export function ContactDetails() {
   return (
-    <address className="col-span-2 grid gap-5 not-italic sm:grid-cols-[auto_auto_minmax(0,1fr)] sm:gap-10">
+    <address className="grid gap-5 rounded-2xl border border-border bg-background/50 px-5 py-4 not-italic backdrop-blur-md sm:grid-cols-[auto_auto_minmax(0,1fr)] sm:gap-10 md:px-7">
       <div>
         <p className={LABEL}>
           <Phone className="size-3.5 text-copper" aria-hidden />
@@ -30,7 +30,7 @@ export function ContactDetails() {
           <MapPin className="size-3.5 text-copper" aria-hidden />
           Address
         </p>
-        <p className="mt-2 max-w-md text-sm leading-relaxed text-foreground/90">
+        <p className="mt-2 text-sm leading-relaxed text-foreground/90">
           Jay Industrial Park, Survey No. 23, Plot No. 1, Shed No. 1, Vavdi, Rajkot, Gujarat –
           360002, India
         </p>

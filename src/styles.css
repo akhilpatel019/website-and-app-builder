@@ -162,57 +162,111 @@
   }
 }
 
-/* Company name: fades in once, then flashes each time the bolt hits the rod. */
+/* Company name: wipes in once, then a streak of light crosses it each time the bolt hits. */
 @keyframes name-reveal {
   from {
     opacity: 0;
-    filter: blur(10px);
-    transform: translateY(0.25em);
+    clip-path: inset(-30% 100% -30% -10%);
   }
   to {
     opacity: 1;
-    filter: blur(0);
-    transform: none;
+    clip-path: inset(-30% -10% -30% -10%);
   }
 }
 
-@keyframes name-strike {
+@keyframes name-sweep {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0% 0;
+  }
+}
+
+@keyframes name-glow {
   0%,
   6% {
-    color: oklch(1 0 0);
-    text-shadow:
-      0 0 6px oklch(1 0 0 / 90%),
-      0 0 26px var(--primary),
-      0 0 72px var(--primary);
+    filter: drop-shadow(0 0 3px oklch(1 0 0 / 90%)) drop-shadow(0 0 24px var(--primary));
   }
   10% {
-    color: var(--foreground);
-    text-shadow:
-      0 0 2px oklch(1 0 0 / 30%),
-      0 0 10px oklch(0.71 0.15 232 / 40%),
-      0 0 30px oklch(0.71 0.15 232 / 20%);
+    filter: drop-shadow(0 0 1px oklch(1 0 0 / 20%)) drop-shadow(0 0 8px oklch(0.71 0.15 232 / 30%));
   }
   19% {
-    color: oklch(1 0 0);
-    text-shadow:
-      0 0 6px oklch(1 0 0 / 85%),
-      0 0 24px var(--primary),
-      0 0 64px var(--primary);
+    filter: drop-shadow(0 0 3px oklch(1 0 0 / 85%)) drop-shadow(0 0 22px var(--primary));
   }
   100% {
-    text-shadow:
-      0 0 0 oklch(1 0 0 / 0%),
-      0 0 0 oklch(0.71 0.15 232 / 0%),
-      0 0 0 oklch(0.71 0.15 232 / 0%);
+    filter: drop-shadow(0 0 0 oklch(1 0 0 / 0%)) drop-shadow(0 0 0 oklch(0.71 0.15 232 / 0%));
+  }
+}
+
+@keyframes name-bolt-flash {
+  0%,
+  8% {
+    color: oklch(1 0 0);
+    transform: scale(1.35);
+  }
+  12% {
+    color: var(--primary);
+    transform: scale(1);
+  }
+  20% {
+    color: oklch(1 0 0);
+    transform: scale(1.25);
+  }
+  100% {
+    color: var(--primary);
+    transform: scale(1);
+  }
+}
+
+@keyframes name-bolt-idle {
+  0%,
+  100% {
+    opacity: 0.75;
+  }
+  50% {
+    opacity: 1;
   }
 }
 
 @utility name-reveal {
   @media (prefers-reduced-motion: no-preference) {
-    animation: name-reveal 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation: name-reveal 1.5s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
   }
 }
 
+/* Light, slightly cool lettering with a bright band parked off to one side until a strike. */
+@utility name-metal {
+  color: transparent;
+  background-clip: text;
+  background-image: linear-gradient(
+    105deg,
+    var(--foreground) 0%,
+    oklch(0.86 0.06 235) 34%,
+    var(--primary) 44%,
+    oklch(1 0 0) 50%,
+    var(--primary) 56%,
+    oklch(0.86 0.06 235) 66%,
+    var(--foreground) 100%
+  );
+  background-size: 300% 100%;
+  background-position: 0% 0;
+}
+
 @utility name-strike {
-  animation: name-strike 1.7s ease-out both;
+  animation:
+    name-sweep 1.1s cubic-bezier(0.3, 0.6, 0.3, 1),
+    name-glow 1.8s ease-out;
+}
+
+@utility name-bolt {
+  filter: drop-shadow(0 0 8px var(--primary));
+  @media (prefers-reduced-motion: no-preference) {
+    animation: name-bolt-idle 3s ease-in-out infinite;
+  }
+}
+
+@utility name-bolt-strike {
+  filter: drop-shadow(0 0 8px var(--primary));
+  animation: name-bolt-flash 1.8s ease-out;
 }
