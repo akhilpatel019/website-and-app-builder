@@ -45,3 +45,12 @@ Common findings:
   handler.
 - Component defined inside a component: move it to module level.
 - File over 600 lines: move a component, hook or helper into its own file.
+
+## 3D scene
+
+- The lightning scene lives in `src/components/lightning/` and loads with `React.lazy` behind
+  `<ClientOnly>`, so page text still server-renders. Why: three.js needs the browser.
+- Timing and shapes are pure functions in `scene-data.ts`; `World.tsx` only draws their state
+  from one `useFrame`. Why: animation stays tunable without touching rendering.
+- Scene colours are the `COLORS` constants in `scene-data.ts`; page colours are tokens in
+  `src/styles.css`. Why: three.js materials cannot read CSS tokens.
